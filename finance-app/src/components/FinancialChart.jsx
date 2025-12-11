@@ -1,5 +1,6 @@
 import React from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { formatCurrency } from '../utils/format';
 
 const FinancialChart = ({ data }) => {
     return (
@@ -34,7 +35,9 @@ const FinancialChart = ({ data }) => {
                         />
                         <Tooltip
                             cursor={{ fill: '#F1F5F9' }}
-                            contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                            contentStyle={{ backgroundColor: 'var(--color-surface)', borderColor: 'var(--color-surface-border)' }}
+                            itemStyle={{ color: 'var(--color-text-primary)' }}
+                            formatter={(value) => [formatCurrency(value), "Amount"]}
                         />
                         <Legend
                             verticalAlign="top"

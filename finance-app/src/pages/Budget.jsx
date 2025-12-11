@@ -1,7 +1,8 @@
 import React, { useMemo } from 'react';
 import DashboardLayout from '../layouts/DashboardLayout';
-import { Plus, AlertCircle, CheckCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle } from 'lucide-react';
 import { useData } from '../context/DataContext';
+import { formatCurrency } from '../utils/format';
 
 const BUDGET_LIMITS = {
     'Housing': 1500,
@@ -67,16 +68,14 @@ const BudgetPage = () => {
 
                     return (
                         <div key={index} className="card">
-                            <div className="flex justify-between items-start mb-4">
+                            <div className="flex justify-between items-end mb-2">
                                 <div>
-                                    <h3 className="font-bold text-text-primary">{budget.category}</h3>
-                                    <p className="text-sm text-text-secondary">Monthly Limit</p>
+                                    <h4 className="font-bold text-text-primary capitalize">{budget.category}</h4>
+                                    <p className="text-xs text-text-secondary">{formatCurrency(budget.spent)} of {formatCurrency(budget.limit)}</p>
                                 </div>
-                                {isOverBudget ? (
-                                    <AlertCircle className="text-danger" size={20} />
-                                ) : (
-                                    <CheckCircle className="text-success" size={20} />
-                                )}
+                                <span className={`text-sm font-bold ${isOverBudget ? 'text-danger' : 'text-success'}`}>
+                                    {Math.round(percentage)}%
+                                </span>
                             </div>
 
                             <div className="mb-2 flex items-end gap-1">

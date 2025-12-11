@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import DashboardLayout from '../layouts/DashboardLayout';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend, AreaChart, Area, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { useData } from '../context/DataContext';
+import { formatCurrency } from '../utils/format';
 
 const COLORS = ['#0F172A', '#F59E0B', '#10B981', '#F43F5E', '#6366F1', '#8B5CF6', '#EC4899'];
 
@@ -60,7 +61,7 @@ const AnalyticsPage = () => {
                                     ))}
                                 </Pie>
                                 <Tooltip
-                                    formatter={(value) => `$${value.toFixed(2)}`}
+                                    formatter={(value) => formatCurrency(value)}
                                     contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                                 />
                                 <Legend verticalAlign="bottom" height={36} iconType="circle" />
@@ -86,12 +87,13 @@ const AnalyticsPage = () => {
                             </defs>
                             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
                             <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#64748B' }} dy={10} />
-                            <YAxis axisLine={false} tickLine={false} tick={{ fill: '#64748B' }} tickFormatter={(val) => `$${val}`} />
+                            <YAxis axisLine={false} tickLine={false} tick={{ fill: '#64748B' }} tickFormatter={(val) => formatCurrency(val)} />
                             <Tooltip
-                                formatter={(value) => [`$${value}`, 'Savings']}
-                                contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                                formatter={(value) => formatCurrency(value)}
+                                contentStyle={{ backgroundColor: 'var(--color-surface)', borderColor: 'var(--color-surface-border)' }}
                             />
-                            <Area type="monotone" dataKey="savings" stroke="#10B981" strokeWidth={3} fillOpacity={1} fill="url(#colorSavings)" />
+                            <Legend />
+                            <Area type="monotone" dataKey="savings" stroke="var(--color-primary)" strokeWidth={3} fillOpacity={1} fill="url(#colorSavings)" />
                         </AreaChart>
                     </ResponsiveContainer>
                 </div>

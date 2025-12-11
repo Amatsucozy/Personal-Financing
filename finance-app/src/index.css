@@ -1,8 +1,60 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+:root {
+  /* Modern Indigo/Slate Scheme - Light Mode */
+  --color-primary: #4F46E5; /* Indigo 600 */
+  --color-primary-light: #4338CA; /* Indigo 700 */
+  
+  --color-accent: #0EA5E9; /* Sky 500 */
+  --color-accent-hover: #0284C7; /* Sky 600 */
+  
+  --color-success: #10B981; /* Emerald 500 */
+  --color-danger: #EF4444; /* Red 500 */
+  
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #F8FAFC; /* Slate 50 */
+  --color-surface-border: #E2E8F0; /* Slate 200 */
+  
+  --color-text-primary: #0F172A; /* Slate 900 */
+  --color-text-secondary: #475569; /* Slate 600 */
+  --color-text-muted: #94A3B8; /* Slate 400 */
+}
+
+.dark {
+  /* Modern Indigo/Slate Scheme - Dark Mode */
+  --color-primary: #6366F1; /* Indigo 500 */
+  --color-primary-light: #818CF8; /* Indigo 400 */
+  
+  --color-accent: #38BDF8; /* Sky 400 */
+  --color-accent-hover: #7DD3FC; /* Sky 300 */
+  
+  --color-surface: #1E293B; /* Slate 800 - Lighter surface for better contrast */
+  --color-surface-secondary: #0F172A; /* Slate 900 - Deep background */
+  --color-surface-border: #334155; /* Slate 700 */
+  
+  --color-text-primary: #F8FAFC; /* Slate 50 */
+  --color-text-secondary: #CBD5E1; /* Slate 300 */
+  --color-text-muted: #64748B; /* Slate 500 */
+}
+
+@theme {
+  --color-primary: var(--color-primary);
+  --color-primary-light: var(--color-primary-light);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-success: var(--color-success);
+  --color-danger: var(--color-danger);
+  
+  --color-surface: var(--color-surface);
+  --color-surface-secondary: var(--color-surface-secondary);
+  --color-surface-border: var(--color-surface-border);
+  
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  
+  --font-sans: 'Inter', sans-serif;
+}
 
 @layer base {
   body {
@@ -32,6 +84,6 @@
   }
 
   .input {
-    @apply w-full px-4 py-2 rounded-lg border border-surface-border bg-white text-text-primary focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors placeholder:text-text-muted;
+    @apply w-full px-4 py-2 rounded-lg border border-surface-border bg-surface text-text-primary focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors placeholder:text-text-muted;
   }
 }

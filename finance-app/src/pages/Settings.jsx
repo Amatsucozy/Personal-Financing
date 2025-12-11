@@ -2,9 +2,11 @@ import React from 'react';
 import DashboardLayout from '../layouts/DashboardLayout';
 import { User, Bell, Shield } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 const SettingsPage = () => {
     const { currentUser } = useAuth();
+    const { theme, setTheme } = useTheme();
 
     return (
         <DashboardLayout>
@@ -57,25 +59,29 @@ const SettingsPage = () => {
                     <div className="card">
                         <h3 className="text-lg font-bold text-text-primary mb-6 border-b border-surface-border pb-4">Preferences</h3>
                         <div className="space-y-4">
-                            <div className="flex items-center justify-between">
+                            <div className="flex items-center justify-between opacity-50 pointer-events-none">
                                 <div>
                                     <p className="font-medium text-text-primary">Currency</p>
-                                    <p className="text-xs text-text-secondary">Display currency throughout the app</p>
+                                    <p className="text-xs text-text-secondary">Fixed to VND (₫)</p>
                                 </div>
-                                <select className="input w-32 py-1">
-                                    <option>USD ($)</option>
-                                    <option>EUR (€)</option>
-                                    <option>VND (₫)</option>
+                                <select className="input w-32 py-1" disabled value="VND">
+                                    <option value="VND">VND (₫)</option>
                                 </select>
                             </div>
                             <div className="flex items-center justify-between">
                                 <div>
-                                    <p className="font-medium text-text-primary">Dark Mode</p>
-                                    <p className="text-xs text-text-secondary">Switch between light and dark themes</p>
+                                    <p className="font-medium text-text-primary">Theme</p>
+                                    <p className="text-xs text-text-secondary">Choose your preferred appearance</p>
                                 </div>
-                                <div className="w-12 h-6 bg-surface-secondary rounded-full relative cursor-pointer border border-surface-border">
-                                    <div className="w-4 h-4 bg-text-muted rounded-full absolute left-1 top-1"></div>
-                                </div>
+                                <select
+                                    className="input w-32 py-1"
+                                    value={theme}
+                                    onChange={(e) => setTheme(e.target.value)}
+                                >
+                                    <option value="light">Light</option>
+                                    <option value="dark">Dark</option>
+                                    <option value="system">System</option>
+                                </select>
                             </div>
                         </div>
                     </div>

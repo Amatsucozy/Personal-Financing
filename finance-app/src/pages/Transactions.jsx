@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import DashboardLayout from '../layouts/DashboardLayout';
 import { useData } from '../context/DataContext';
+import { formatCurrency } from '../utils/format';
 import AddTransactionModal from '../components/AddTransactionModal';
-import { Search, Filter, Plus, Trash2 } from 'lucide-react';
+import { Search, Filter, Plus, Trash2, TrendingUp, TrendingDown } from 'lucide-react';
 
 import clsx from 'clsx'; // Fixing missing import
 
@@ -102,7 +103,7 @@ const TransactionsPage = () => {
                                         "py-4 px-4 text-right font-medium",
                                         tx.type === 'income' ? 'text-success' : 'text-text-primary'
                                     )}>
-                                        {tx.type === 'income' ? '+' : '-'}${tx.amount.toFixed(2)}
+                                        {tx.type === 'income' ? '+' : '-'}{formatCurrency(tx.amount)}
                                     </td>
                                     <td className="py-4 px-4 text-right">
                                         <button
