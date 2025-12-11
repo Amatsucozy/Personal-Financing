@@ -1,0 +1,7 @@
+/.agent
+/.shared
+/node_modules
+/package-lock.json
+/package.json
+/portfolio
+/saas
